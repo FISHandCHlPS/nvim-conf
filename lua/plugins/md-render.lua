@@ -1,6 +1,9 @@
 return {
   "delphinus/md-render.nvim",
   version = "*",
+  init = function()
+    vim.g.md_render_max_width = 120
+  end,
   dependencies = {
     { "nvim-tree/nvim-web-devicons", version = "*" }, -- optional: file type icons in code blocks
     { "delphinus/budoux.lua",        version = "*" }, -- optional: CJK phrase-level line breaking
