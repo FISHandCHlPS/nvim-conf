@@ -44,26 +44,21 @@ vim.keymap.set("n", "gp", function()
   Snacks.words.jump(-vim.v.count1, true)
 end, { desc = "Previous Reference" })
 
--- ターミナルをleader+@で出す
-vim.keymap.set({ "n", "t" }, "<leader>@", function()
-  Snacks.terminal.focus(nil, { cwd = LazyVim.root() })
-end, { desc = "Terminal (Root Dir)" })
-
 -- [x / ]x を <x / >x でも使えるようにする (元の [ ] 版も残す)
 -- remap で既存の [x / ]x を呼ぶので、gitsigns や treesitter のバッファローカルなキーにも効く
 -- ビジュアル/オペレータ待ちモードは < > (インデント) が待たされるため normal のみ
 local bracket_keys = {
-  { "B", "Move Buffer" },
-  { "d", "Diagnostic" },
-  { "e", "Error" },
-  { "w", "Warning" },
-  { "h", "Hunk" },
-  { "f", "Function Start" },
-  { "c", "Class Start" },
-  { "a", "Parameter Start" },
-  { "q", "Trouble/Quickfix Item" },
-  { "t", "Todo Comment" },
-  { "i", "Scope Edge" },
+  { "B",       "Move Buffer" },
+  { "d",       "Diagnostic" },
+  { "e",       "Error" },
+  { "w",       "Warning" },
+  { "h",       "Hunk" },
+  { "f",       "Function Start" },
+  { "c",       "Class Start" },
+  { "a",       "Parameter Start" },
+  { "q",       "Trouble/Quickfix Item" },
+  { "t",       "Todo Comment" },
+  { "i",       "Scope Edge" },
   { "<Space>", "Add Empty Line Above", "Add Empty Line Below" },
 }
 for _, k in ipairs(bracket_keys) do
