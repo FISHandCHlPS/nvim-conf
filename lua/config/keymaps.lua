@@ -2,6 +2,9 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
+-- Kの診断を無効化 (LSP hover は gh)
+pcall(vim.keymap.del, "n", "K")
+
 -- Insert mode: jk  -> Esc
 vim.keymap.set("i", "jk", "<Esc>", {
   noremap = true,
@@ -48,17 +51,17 @@ end, { desc = "Previous Reference" })
 -- remap で既存の [x / ]x を呼ぶので、gitsigns や treesitter のバッファローカルなキーにも効く
 -- ビジュアル/オペレータ待ちモードは < > (インデント) が待たされるため normal のみ
 local bracket_keys = {
-  { "B",       "Move Buffer" },
-  { "d",       "Diagnostic" },
-  { "e",       "Error" },
-  { "w",       "Warning" },
-  { "h",       "Hunk" },
-  { "f",       "Function Start" },
-  { "c",       "Class Start" },
-  { "a",       "Parameter Start" },
-  { "q",       "Trouble/Quickfix Item" },
-  { "t",       "Todo Comment" },
-  { "i",       "Scope Edge" },
+  { "B", "Move Buffer" },
+  { "d", "Diagnostic" },
+  { "e", "Error" },
+  { "w", "Warning" },
+  { "h", "Hunk" },
+  { "f", "Function Start" },
+  { "c", "Class Start" },
+  { "a", "Parameter Start" },
+  { "q", "Trouble/Quickfix Item" },
+  { "t", "Todo Comment" },
+  { "i", "Scope Edge" },
   { "<Space>", "Add Empty Line Above", "Add Empty Line Below" },
 }
 for _, k in ipairs(bracket_keys) do
