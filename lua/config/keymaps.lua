@@ -2,7 +2,15 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
--- Kの診断を無効化 (LSP hover は gh)
+-- ノーマルモードの K を無効化（LSPアタッチ後の再設定にも対応）
+local function clear_k(buf)
+  pcall(vim.keymap.del, "n", "K", { buffer = buf })
+end
+vim.api.nvim_create_autocmd({ "LspAttach", "FileType", "BufWinEnter" }, {
+  callback = function(args)
+    clear_k(args.buf)
+  end,
+})
 pcall(vim.keymap.del, "n", "K")
 
 -- Insert mode: jk  -> Esc
