@@ -26,27 +26,19 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- ハイライト色の設定
-local function set_highlights()
-  local reference = {
-    bg = "#d3d5b8",
-    underline = true,
-  }
-
-  for group, opts in pairs({
-    LspInlayHint = { fg = "#a89984", italic = true },
-    LspReferenceText = reference,
-    LspReferenceRead = reference,
-    LspReferenceWrite = {
-      bg = "#f7d9b9",
-      fg = "#c14a4a",
-      bold = true,
-      underline = true,
-    },
-  }) do
-    vim.api.nvim_set_hl(0, group, opts)
+-- 変数名に元の色を保ったまま下線だけ足す
+local function set_lsp_ref_underline()
+  for _, group in ipairs({ "LspReferenceText", "LspReferenceRead", "LspReferenceWrite" }) do
+    local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+    hl.underline = true
+    if group == "LspReferenceWrite" then
+      hl.bold = true
+    end
+    vim.api.nvim_set_hl(0, group, hl)
   end
 end
-
-set_highlights()
-vim.api.nvim_create_autocmd("ColorScheme", { callback = set_highlights })
+set_lsp_ref_underline()
+-- 今後テーマを切り替えたときにも再適用
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = set_lsp_ref_underline,
+})

@@ -1,42 +1,21 @@
 return {
   "folke/snacks.nvim",
+
+  keys = {
+    { "<leader>gd", false },
+    { "<leader>gD", false },
+  },
+
   opts = {
-    indent = { enabled = false },
-
-    keys = {
-      { "<leader>gd", false },
-      { "<leader>gD", false },
-    },
-
     picker = {
-      -- Ctrl+h/lでウィンドウを切り替え
-      win = {
-        input = {
-          keys = {
-            ["<C-l>"] = { "cycle_win", mode = { "i", "n" } },
-          },
-        },
-        list = {
-          keys = {
-            ["<C-l"] = "cycle_win",
-          },
-        },
-        preview = {
-          keys = {
-            ["<C-h>"] = "cycle_win",
-          },
-        },
+      -- Snacks.words（カーソル下の単語ハイライト）
+      words = {
+        enabled = true,
+        debounce = 200,
+        modes = { "n", "i", "c" },
       },
 
-      -- ツリーを右に表示
       sources = {
-        explorer = {
-          layout = {
-            layout = {
-              position = "right",
-            },
-          },
-        },
         lsp_workspace_symbols = {
           transform = function(item)
             local path = (item.file or ""):gsub("\\", "/")

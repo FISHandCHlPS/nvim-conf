@@ -2,7 +2,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "gruvbox-material",
+      colorscheme = "catppuccin-frappe",
     },
   },
   {
@@ -15,7 +15,7 @@ return {
   },
   {
     "sainnhe/gruvbox-material",
-    lazy = false,
+    lazy = true,
     priority = 1000,
     config = function()
       vim.g.gruvbox_material_background = "soft"
@@ -23,5 +23,9 @@ return {
       vim.g.gruvbox_material_enable_italic = true
       vim.g.gruvbox_material_better_performance = 1
     end,
+  },
+  {
+    "olimorris/onedarkpro.nvim",
+    lazy = true,
   },
 }
