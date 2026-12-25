@@ -26,6 +26,8 @@ return {
         },
 
         pyrefly = {
+          mason = false, -- Mason 管理・自動インストール対象から外す
+          cmd = { ".venv/bin/pyrefly", "lsp" },
           settings = {
             python = {
               analysis = {
