@@ -6,7 +6,13 @@ return {
         ["*"] = {
           keys = {
             { "K", false },
-            { "gh", vim.lsp.buf.hover, desc = "Hover" },
+            {
+              "gh",
+              function()
+                return vim.lsp.buf.hover()
+              end,
+              desc = "Hover",
+            },
             -- snacks picker の LSP Symbols を namu に置き換え
             { "<leader>ss", "<cmd>Namu symbols<cr>", desc = "Namu symbols" },
             -- 定義・参照ジャンプを glance に置き換え

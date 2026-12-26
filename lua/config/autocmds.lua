@@ -42,3 +42,17 @@ set_lsp_ref_underline()
 vim.api.nvim_create_autocmd("ColorScheme", {
   callback = set_lsp_ref_underline,
 })
+
+-- ブラウザは開かない
+vim.api.nvim_create_autocmd("User", {
+  pattern = "VeryLazy",
+  callback = function()
+    local ok, util = pcall(require, "lazy.util")
+    if ok then
+      util.open = function(uri)
+        -- 完全に無視したい場合はこの行も削除してOK
+        vim.notify("Open skipped (no desktop): " .. tostring(uri), vim.log.levels.INFO)
+      end
+    end
+  end,
+})
