@@ -37,6 +37,7 @@ return {
           settings = {
             python = {
               analysis = {
+                diagnosticMode = "openFilesOnly",
                 inlayHints = {
                   variableTypes = false,
                   functionReturnTypes = true,
